@@ -51,7 +51,7 @@ export const PAGES = {
     nom: "La revue", chemin: "/revue",
     groupes: [
       { titre: "En-tête", champs: [t("titre", "Titre"), l("accroche", "Accroche"), t("frequence", "Fréquence"), t("evaluationCourte", "Évaluation")] },
-      { titre: "Mission", champs: [t("missionTitre", "Titre"), l("missionTexte", "Texte")] },
+      { titre: "La revue en bref", champs: [t("missionTitre", "Titre"), l("missionTexte", "Texte")] },
       { titre: "Champs de recherche", champs: [t("champsTitre", "Titre"), l("champsTexte", "Introduction"), lignes("champsListe", "Champs"), l("champsSuite", "Suite")] },
       { titre: "Rythme et rubriques", champs: [t("rythmeTitre", "Titre"), liste("rubriques", "Rubriques", blocs)] },
       { titre: "Direction", champs: [liste("direction", "Direction", [t("nom", "Nom"), t("affiliation", "Fonction et affiliation")])] },
@@ -63,19 +63,20 @@ export const PAGES = {
     defaut: {
       titre: "Magana : « parole » en langue haoussa",
       accroche: "Une revue scientifique en libre accès consacrée à l’analyse du discours dans tous ses sens, publiée au sein du Grenier des savoirs.",
-      frequence: "3 à 4 numéros par an",
+      frequence: "2 numéros par an",
       evaluationCourte: "Double aveugle",
-      missionTitre: "Un lieu pour l’analyse du discours en Afrique",
-      missionTexte: "La revue MAGANA est un lieu dédié à la diffusion et la promotion de travaux d’Analyse du Discours dans tous ses sens, conçue ici au sens à la fois précis et accueillant d’analyse des pratiques du langage articulées à leur dimension sociale.\n\nParmi les dernières arrivées des disciplines des sciences du langage dans les universités francophones subsahariennes, l’Analyse du Discours souffre d’un déficit de cadres d’expression et de diffusion que cette revue voudrait contribuer à réduire. À terme, ce projet contribuera à mieux appréhender les pratiques, objets et dynamiques théoriques à l’œuvre sur le continent africain.",
+      missionTitre: "La revue en bref",
+      // Texte fourni par la rédaction : à garder mot pour mot.
+      missionTexte: "La revue Magana est un lieu dédié à la diffusion et la promotion de travaux d’Analyse du Discours dans tous ses sens conçue ici au sens à la fois précis et accueillant d’analyse des pratiques du langage articulées à leur dimension sociale. Parmi les dernières arrivées des disciplines des sciences du langage dans les universités francophones subsahariennes, l’Analyse du Discours souffre d’un déficit de cadres d’expression et de diffusion que cette revue voudrait contribuer à réduire.\n\nÀ terme, ce projet contribuera à mieux appréhender les pratiques, objets et dynamiques théoriques à l’œuvre sur le continent africain. La revue publie deux numéros par an, constitués d’un dossier thématique et d’une rubrique « Pépite » (où seront republiés des articles importants et patrimoniaux mais inaccessibles) ou constitués entièrement d’articles Varia.",
       champsTitre: "Toutes les écoles, un même objet : le discours",
       champsTexte: "Sont bienvenus les articles relevant de l’Analyse du Discours « à la française », appuyée sur une conception du discours comme interface entre la langue et la société, mais aussi les travaux qui en proposent des déclinaisons et des approches diverses.",
       champsListe: ["Analyse du discours en interaction", "Analyse argumentative", "Analyse du discours numérique", "Linguistique textuelle", "Sociolinguistique", "Pragmatique", "Analyse conversationnelle", "Anthropologie linguistique", "Dialogues avec la philosophie et la sociologie"],
       champsSuite: "Tout corpus est accueilli : écrit, oral ou hybride, médiatique, politique, littéraire, ordinaire. La revue privilégie, sans exclusive, les données qui contribuent à l’élaboration d’une science africaine à partir de l’Afrique et des Suds.",
-      rythmeTitre: "Trois à quatre numéros par an",
+      rythmeTitre: "Deux numéros par an",
       rubriques: [
         B("Dossier thématique", "Quatre à huit articles autour d’une question de recherche précise, avec une présentation approfondie du thème."),
         B("Rubrique « Pépite »", "Republication en libre accès d’articles patrimoniaux importants mais devenus difficiles d’accès."),
-        B("Varia", "Rubrique suspendue depuis septembre 2024."),
+        B("Varia", "Certains numéros sont constitués entièrement d’articles Varia."),
       ],
       direction: [P("Aimée-Danielle LEZOU KOFFI", "Directrice · Université Félix Houphouët-Boigny, Côte d’Ivoire")],
       redactionTexte: "Il choisit les évaluateurs et évaluatrices, identifie les dossiers thématiques et prend les décisions finales de publication.",
@@ -134,7 +135,7 @@ export const PAGES = {
       dossiersTexte: "La rédaction reçoit des propositions de dossiers situés dans le champ de l’analyse du discours dans tous ses sens, pour peu qu’ils s’articulent autour d’une question de recherche précise et argumentée. Les problématiques novatrices et critiques sont les bienvenues.",
       dossiersPoints: ["Quatre à huit articles, avec une présentation détaillée du thème", "Articles rédigés en français ; autres langues examinées au cas par cas", "Ouvert aux jeunes chercheur·es à partir du doctorat"],
       pepiteTexte: "Elle accueille des articles patrimoniaux publiés en version imprimée dans des revues ou collectifs, et donc difficiles d’accès. Ces textes fondateurs sont numérisés et publiés en libre accès ; la revue prend en charge les questions de droits d’auteur.",
-      pepiteNote: "La rubrique Varia est suspendue depuis septembre 2024.",
+      pepiteNote: "",
       archives: [
         { mention: "Clos le", date: "29 décembre 2025", numero: "Volume 3, numéro 1 (juin 2026)", titre: "Questionner les types de discours en contexte africain", pdf: "" },
         { mention: "Printemps", date: "2025", numero: "Numéro 3", titre: "Un tournant afro dans l’analyse du discours effectuée au Brésil ?", pdf: "" },

@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { dernierNumero, parametres } from "@/lib/requetes";
 import { lienSur } from "@/lib/texte";
@@ -42,14 +41,6 @@ export async function Pied() {
           {p.adresse && <span className="discret">{p.adresse}</span>}
           <span className="discret">{p.editeur}</span>
           {reseaux.map(([n, u]) => <a key={n} href={u} target="_blank" rel="noopener noreferrer">{n} ↗</a>)}
-        </div>
-      </div>
-      <div className="cadre logos">
-        <span className="titre discret">Avec</span>
-        <div>
-          <Image src="/logos/grenier.png" alt="Le Grenier des savoirs" width={38} height={38} />
-          <Image src="/logos/esbc.png" alt="Éditions science et bien commun" width={48} height={38} />
-          <Image src="/logos/ufhb.png" alt="Université Félix Houphouët-Boigny" width={52} height={38} />
         </div>
       </div>
       <div className="bas">

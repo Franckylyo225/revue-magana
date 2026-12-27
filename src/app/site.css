@@ -443,7 +443,7 @@ body { margin: 0; }
 
 /* Pied de page */
 .pied { background: var(--pied); color: #f8ecda; border-top: 3px solid var(--terre); font-size: 14px; line-height: 1.6; }
-.pied .colonnes { padding-block: 56px 36px; display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr; gap: 40px; }
+.pied .colonnes { padding-block: 56px 52px; display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr; gap: 40px; }
 .pied .colonnes > * { display: flex; flex-direction: column; gap: 8px; }
 .pied .nom { font-family: var(--serif); font-weight: 700; font-size: 30px; letter-spacing: -1.4px; line-height: 1.2; }
 .pied .devise { font-family: var(--serif); font-style: italic; font-size: 18px; line-height: 1.35; color: #eadbc6; max-width: 14em; }
@@ -451,9 +451,6 @@ body { margin: 0; }
 .pied .titre { font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--orange); }
 .site .pied a { color: #f8ecda; text-decoration: none; }
 .site .pied a:hover { color: var(--orange); text-decoration: underline; }
-.pied .logos { padding-bottom: 28px; display: flex; align-items: center; gap: 28px; }
-.pied .logos > div { background: var(--fond); border-radius: 4px; padding: 6px 10px; display: flex; align-items: center; gap: 18px; }
-.pied .logos img { height: 38px; width: auto; }
 .pied .bas { border-top: 1px solid #3d2a1e; }
 .pied .bas > .cadre { padding-block: 16px; display: flex; justify-content: space-between; gap: 8px 22px; flex-wrap: wrap; font-size: 13px; color: #cdbba4; }
 .site .pied .bas a { color: #cdbba4; }
@@ -555,9 +552,8 @@ body { margin: 0; }
   .annonce { flex-direction: column; align-items: flex-start; }
   .archives li { grid-template-columns: 1fr; gap: 10px; }
   .fiche-revue > div { padding: 0; border: 0; width: 50%; }
-  .pied .colonnes { grid-template-columns: 1fr 1fr; gap: 28px 16px; padding-block: 36px 24px; }
+  .pied .colonnes { grid-template-columns: 1fr 1fr; gap: 28px 16px; padding-block: 36px 32px; }
   .pied .colonnes > :first-child, .pied .colonnes > :last-child { grid-column: 1 / -1; }
-  .pied .logos { flex-direction: column; align-items: flex-start; gap: 10px; }
   .pastille.grande { width: 110px; height: 110px; font-size: 40px; }
 }
 @media (prefers-reduced-motion: reduce) { .site * { transition: none !important; } .hero .jauge em { animation: none; } .hero .lecture-auto { display: none; } .hero .lecture-auto + .rond { margin-left: auto; } }
