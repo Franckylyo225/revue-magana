@@ -89,7 +89,7 @@ export default async function Accueil() {
         <dl className="chiffres">
           <div><dt>Numéros parus</dt><dd>{tous.length}</dd></div>
           <div><dt>Textes en ligne</dt><dd>{textes.length}</dd></div>
-          <div><dt>Auteurs et autrices</dt><dd>{auteurs.length}</dd></div>
+          <div><dt>Auteurs</dt><dd>{auteurs.length}</dd></div>
           <div><dt>Langues des résumés</dt><dd>FR · EN{plus > 0 && ` · +${plus}`}</dd></div>
           <div><dt>ISSN en ligne</dt><dd>{p.issn}</dd></div>
         </dl>

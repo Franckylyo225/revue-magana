@@ -11,7 +11,7 @@ const fr = (a: A) => a.resumes.find((r) => r.code === "fr");
 /** Sans cela, un article ne peut pas rester en ligne ni « prêt ». */
 export const manquesVitaux = (a: Pick<A, "titre" | "numeroId" | "auteurs">) => [
   !a.titre.trim() && "un titre",
-  !a.auteurs.length && "au moins un auteur ou une autrice",
+  !a.auteurs.length && "au moins un auteur",
   !a.numeroId && "un numéro de rattachement",
 ].filter((x): x is string => !!x);
 

@@ -4,7 +4,7 @@ import { signature } from "@/composants/site/divers";
 import { articlesPublies, auteursPublics, numerosPublies } from "@/lib/requetes";
 import { initiales, normaliser, numeroLong } from "@/lib/texte";
 
-export const metadata: Metadata = { title: "Articles et auteurs", description: "Tous les textes de la revue MAGANA et l'index de ses auteurs et autrices.", alternates: { canonical: "/articles" } };
+export const metadata: Metadata = { title: "Articles et auteurs", description: "Tous les textes de la revue MAGANA et l'index de ses auteurs.", alternates: { canonical: "/articles" } };
 
 export default async function Page() {
   const [textes, auteurs, numeros] = await Promise.all([articlesPublies(), auteursPublics(), numerosPublies()]);

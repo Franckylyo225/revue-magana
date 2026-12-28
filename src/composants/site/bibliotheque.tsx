@@ -61,7 +61,7 @@ export function Bibliotheque({ textes, auteurs, numeros, nbNumeros }: { textes: 
         <div className="cadre">
           <span className="surtitre">Bibliothèque</span>
           <h1 className="t1">Articles et auteurs</h1>
-          <p className="accroche" style={{ fontSize: 17 }}>{textes.length} textes, {auteurs.length} auteurs et autrices, {nbNumeros} numéros. Cherchez par titre, auteur, mot-clé ou numéro.</p>
+          <p className="accroche" style={{ fontSize: 17 }}>{textes.length} textes, {auteurs.length} auteurs, {nbNumeros} numéros. Cherchez par titre, auteur, mot-clé ou numéro.</p>
           <form className="barre-recherche" role="search" onSubmit={(e) => { e.preventDefault(); aller(1); }}>
             <label htmlFor="q-lib" className="vh">Rechercher un article ou un auteur</label>
             <input id="q-lib" type="search" placeholder="Ex. discours numérique, Bohui, oralité…" value={q} onChange={(e) => { setQ(e.target.value); setPage(1); }} />
@@ -105,7 +105,7 @@ export function Bibliotheque({ textes, auteurs, numeros, nbNumeros }: { textes: 
       ) : (
         <section className="cadre pile" style={{ paddingBlock: "36px 96px", gap: 28 }}>
           <div className="lettres" role="group" aria-label="Première lettre du nom">{lettres.map((l) => <button key={l} type="button" aria-pressed={l === lettreActive} onClick={() => setLettre(l)}>{l}</button>)}</div>
-          <p role="status" style={{ fontSize: 14 }}><b>{nomsVus.length} {nomsVus.length > 1 ? "auteurs et autrices" : "auteur ou autrice"}</b></p>
+          <p role="status" style={{ fontSize: 14 }}><b>{nomsVus.length} {nomsVus.length > 1 ? "auteurs" : "auteur"}</b></p>
           <ul className="index nu">
             {nomsVus.map((a) => (
               <li key={a.slug}><Link href={`/auteurs/${a.slug}`}>
