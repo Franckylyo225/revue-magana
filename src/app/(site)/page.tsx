@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Fragment } from "react";
+import { Chiffres, Compteur } from "@/composants/site/chiffres";
 import { Couverture, CouvertureMobile, illustration, signature } from "@/composants/site/divers";
 import { Hero } from "@/composants/site/hero";
 import { Livre, Reseau } from "@/composants/site/icones";
@@ -65,6 +66,16 @@ export default async function Accueil() {
         </Fragment>,
       ]} />
 
+      <div className="cadre">
+        <Chiffres>
+          <div><dt>Numéros parus</dt><dd><Compteur n={tous.length} /></dd></div>
+          <div><dt>Textes en ligne</dt><dd><Compteur n={textes.length} /></dd></div>
+          <div><dt>Auteurs</dt><dd><Compteur n={auteurs.length} /></dd></div>
+          <div><dt>Langues des résumés</dt><dd>FR · EN{plus > 0 && <> · +<Compteur n={plus} /></>}</dd></div>
+          <div><dt>ISSN en ligne</dt><dd>{p.issn}</dd></div>
+        </Chiffres>
+      </div>
+
       {dernier && (
         <section className="cadre dernier">
           <Link href={url} className="socle" aria-label={`Couverture : ${numeroCourt(dernier)}`}><CouvertureMobile n={dernier} sizes="(max-width: 960px) 60vw, 320px" /></Link>
@@ -84,16 +95,6 @@ export default async function Accueil() {
           </div>
         </section>
       )}
-
-      <div className="cadre">
-        <dl className="chiffres">
-          <div><dt>Numéros parus</dt><dd>{tous.length}</dd></div>
-          <div><dt>Textes en ligne</dt><dd>{textes.length}</dd></div>
-          <div><dt>Auteurs</dt><dd>{auteurs.length}</dd></div>
-          <div><dt>Langues des résumés</dt><dd>FR · EN{plus > 0 && ` · +${plus}`}</dd></div>
-          <div><dt>ISSN en ligne</dt><dd>{p.issn}</dd></div>
-        </dl>
-      </div>
 
       {dernier && dernier.articles.length > 0 && (
         <section className="vedettes">

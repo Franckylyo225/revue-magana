@@ -79,7 +79,7 @@ body { margin: 0; }
 .ariane [aria-current] { color: var(--clair); }
 
 /* Accueil */
-.hero { height: clamp(600px, calc(100svh - 150px), 760px); }
+.hero { height: clamp(600px, calc(100svh - 212px), 760px); }
 .hero::before { background: linear-gradient(90deg, rgb(16 9 2 / .82) 0%, rgb(16 9 2 / .55) 45%, transparent 75%); }
 /* --d : écart de la vue au centre, de -1 (partie à gauche) à 1 (attend à droite). Voir hero.tsx. */
 .hero { touch-action: pan-y; -webkit-user-select: none; user-select: none; }
@@ -134,11 +134,23 @@ body { margin: 0; }
 .dernier .socle .couverture { width: 56%; transform: rotate(-5deg); }
 .info { font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--terre); }
 .info.neutre { color: var(--gris-2); }
-.chiffres { margin-top: 64px !important; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-block: 1px solid var(--ligne); }
+.chiffres { padding-block: 14px !important; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-bottom: 1px solid var(--ligne); }
 .chiffres > div { padding: 22px 20px; border-left: 1px solid var(--ligne-2); }
 .chiffres > div:first-child { border-left: 0; }
 .chiffres dt { font-size: 12.5px; color: var(--gris-2); font-weight: 600; }
-.chiffres dd { margin-top: 4px; font-family: var(--serif); font-size: clamp(24px, 2.4vw, 34px); letter-spacing: -.03em; }
+.chiffres dd { margin-top: 4px; white-space: nowrap; font-family: var(--serif); font-size: clamp(24px, 2.4vw, 34px); letter-spacing: -.03em; }
+/* Compteurs : --n vaut la valeur finale, sauf pendant l'animation (donc juste sans animation et à l'impression). */
+@property --n { syntax: "<integer>"; inherits: false; initial-value: 0; }
+.compteur { --n: var(--fin); counter-reset: n var(--n); }
+.compteur::after { content: counter(n); }
+@media screen and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .compteur { animation: compter 1.8s cubic-bezier(.16, 1, .3, 1) both paused; }
+  .chiffres[data-vu] .compteur { animation-play-state: running; }
+  .chiffres > :nth-child(2) .compteur { animation-delay: .1s; }
+  .chiffres > :nth-child(3) .compteur { animation-delay: .2s; }
+  .chiffres > :nth-child(4) .compteur { animation-delay: .3s; }
+}
+@keyframes compter { from { --n: 0; } }
 .tete-section { display: flex; justify-content: space-between; align-items: end; gap: 24px; }
 .tete-section .pile { gap: 14px; }
 .vedettes { margin-top: 80px; background: var(--sable); padding: 72px 0; }
@@ -416,7 +428,7 @@ body { margin: 0; }
   }
 }
 @keyframes plx-fond { to { translate: 0 32%; } }
-@keyframes plx-texte { 30% { opacity: 1; } to { translate: 0 56px; opacity: .2; } }
+@keyframes plx-texte { 30% { opacity: 1; } to { translate: 0 var(--descente, 56px); opacity: .2; } }
 @keyframes plx-couverture { to { translate: 0 -72px; rotate: 3deg; } }
 @keyframes plx-image { from { translate: 0 -9%; } to { translate: 0 9%; } }
 @keyframes plx-flotte { from { translate: 0 var(--flotte, 30px); rotate: -2.5deg; } to { translate: 0 calc(-1 * var(--flotte, 30px)); rotate: 2.5deg; } }
@@ -489,6 +501,7 @@ body { margin: 0; }
   .site .a-la-une .couverture { width: 200px; }
   .chiffres { grid-template-columns: 1fr 1fr; }
   .chiffres > div:nth-child(odd) { border-left: 0; }
+  .chiffres > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .chiffres > div:nth-child(n + 3) { border-top: 1px solid var(--ligne-2); }
   .tete-numero { grid-template-columns: 1fr !important; }
   .tete-numero .couverture { width: 180px; }
@@ -503,7 +516,7 @@ body { margin: 0; }
 @media (max-width: 640px) {
   .cadre { padding-inline: 20px; }
   .bandeau > .cadre { padding-block: 44px; }
-  .hero { height: auto; display: grid; }
+  .hero { height: auto; display: grid; --descente: 0px; }
   .hero .vue { position: relative; inset: auto; grid-area: 1 / 1; }
   .hero .vue > .cadre > * { --recul: 30px; }
   .hero .vue > .cadre > :nth-child(n + 3) { --recul: 80px; }
